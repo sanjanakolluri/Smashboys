@@ -4,7 +4,7 @@ FROM nginx:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy static assets to default nginx public folder
-COPY . /usr/share/nginx/html
+COPY public /usr/share/nginx/html
 
 EXPOSE 80
 
