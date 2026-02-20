@@ -7,14 +7,20 @@
 /* Fix EST badge positioning on mobile to prevent overlap */
 @media (max-width: 640px) {
 
-    /* EST badge - move it higher and to the right */
+    /* EST badge - move it downwards and center it above "Smash Boys" */
     .absolute.top-\[25\%\].left-1\/2.-translate-x-1\/2,
     [class*="EST"] {
-        top: 8% !important;
-        left: auto !important;
-        right: 1rem !important;
-        transform: none !important;
+        top: 230px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) scale(0.9) !important;
         z-index: 50 !important;
+    }
+
+    /* Slow down the pulse-glow animation for the tag */
+    .animate-pulse-glow,
+    [class*="pulse-glow"] {
+        animation-duration: 4s !important;
     }
 
     /* Hero title - prevent wrapping and adjust size */
@@ -106,10 +112,18 @@ a,
         -webkit-overflow-scrolling: touch;
     }
 
-    /* Reduce motion for better performance on mobile */
+    /* Reduce motion for better performance on mobile, but keep it smooth */
     * {
-        animation-duration: 0.2s !important;
-        transition-duration: 0.2s !important;
+        transition-duration: 0.3s !important;
+    }
+
+    /* Target flame/fire icons to ensure they don't shake rapidly */
+    svg,
+    [class*="fire"],
+    [class*="flame"],
+    .animate-pulse {
+        animation-duration: 4s !important;
+        animation-timing-function: ease-in-out !important;
     }
 }
 
